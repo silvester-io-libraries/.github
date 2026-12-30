@@ -6,7 +6,7 @@ Requires Bash, authenticated `op` and `gh` CLIs. Run without shell tracing.
   set -e
   reference='op://Silvester IO/github.credentials.service-account.nuget-restore-token'
   username="$(op read "$reference/username")"
-  token="$(op read "$reference/password")"
+  token="$(op read "$reference/credential")"
   test -n "$username" && test -n "$token" || exit 1
   dotnet nuget add source "https://nuget.pkg.github.com/silvester-io-libraries/index.json" --name "silvester-io-libraries" --username "$username" --password "$token"
 )
