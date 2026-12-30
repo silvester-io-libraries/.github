@@ -34,7 +34,7 @@ GitHub Free requires repository-level secrets for private repositories.
 
   reference='op://Silvester IO/github.credentials.service-account.nuget-restore-token'
   username="$(op read "$reference/username")"
-  token="$(op read "$reference/password")"
+  token="$(op read "$reference/credential")"
   test -n "$username" && test -n "$token" || exit 1
   printf '%s' "$token" | gh secret set NUGET_RESTORE_TOKEN -R "$repository"
   printf '%s' "$username" | gh secret set NUGET_RESTORE_USERNAME -R "$repository"
